@@ -36,6 +36,43 @@ namespace autores_api.Migrations
 
                     b.ToTable("Autores");
                 });
+
+            modelBuilder.Entity("autores_api.Entidades.Libro", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AutorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Titulo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AutorId");
+
+                    b.ToTable("Libros");
+                });
+
+            modelBuilder.Entity("autores_api.Entidades.Libro", b =>
+                {
+                    b.HasOne("autores_api.Entidades.Autor", "Autor")
+                        .WithMany("libros")
+                        .HasForeignKey("AutorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Autor");
+                });
+
+            modelBuilder.Entity("autores_api.Entidades.Autor", b =>
+                {
+                    b.Navigation("libros");
+                });
 #pragma warning restore 612, 618
         }
     }
